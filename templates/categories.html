@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}إدارة الفئات{% endblock %}
+
+{% block content %}
+<div class="card shadow">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">إدارة الفئات</h4>
+    </div>
+    
+    <div class="card-body">
+        <form method="POST" class="mb-4">
+            <div class="input-group">
+                <input type="text" name="category_name" class="form-control" placeholder="اسم الفئة الجديدة" required>
+                <button type="submit" class="btn btn-success">إنشاء فئة جديدة</button>
+            </div>
+        </form>
+
+        <div class="list-group">
+            {% for category in categories %}
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+                <a href="{{ url_for('manage_category_files', category_name=category) }}" class="text-decoration-none">
+                    {{ category }}
+                </a>
+                <div>
+                    <a href="{{ url_for('delete_category', category_name=category) }}" 
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('هل أنت متأكد من حذف الفئة؟')">
+                       حذف
+                    </a>
+                </div>
+            </div>
+            {% else %}
+            <div class="alert alert-info mb-0">لا توجد فئات</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

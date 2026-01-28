@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}إنشاء خطاب{% endblock %}
+
+{% block content %}
+<div class="card shadow">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">إنشاء خطاب جديد</h4>
+    </div>
+    
+    <div class="card-body">
+        <form method="POST">
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label class="form-label">التاريخ</label>
+                    <input type="date" name="date" class="form-control" value="{{ today_date }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">اسم المرسل</label>
+                    <input type="text" name="sender" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">اسم المستقبل</label>
+                    <input type="text" name="recipient" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">اسم المؤسسة</label>
+                    <input type="text" name="institution" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">الغرض من الخطاب</label>
+                <textarea name="goal" class="form-control" rows="3" required></textarea>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label class="form-label">اختر فئة</label>
+                    <select name="category" class="form-select">
+                        <option value="">بدون فئة</option>
+                        {% for category in categories %}
+                        <option value="{{ category }}">{{ category }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">اختر لائحة</label>
+                    <select name="regulation" class="form-select">
+                        <option value="">بدون لائحة</option>
+                        {% for file in rule_files %}
+                        <option value="{{ file }}">{{ file }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg w-100">
+                <i class="bi bi-file-earmark-text"></i> إنشاء الخطاب
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

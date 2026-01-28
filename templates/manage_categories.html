@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}إدارة الفئات{% endblock %}
+
+{% block content %}
+<div class="categories">
+    <h1>إدارة الفئات</h1>
+    
+    <div class="create-section">
+        <h2>إنشاء فئة جديدة</h2>
+        <form method="POST">
+            <input type="text" name="category_name" placeholder="اسم الفئة" required>
+            <button type="submit" class="btn">إنشاء</button>
+        </form>
+    </div>
+
+    <div class="existing-categories">
+        <h2>الفئات الحالية</h2>
+        {% if categories %}
+        <ul>
+            {% for cat in categories %}
+            <li>
+                {{ cat.name }}
+                <a href="{{ url_for('delete_category', category_name=cat.id) }}" 
+                   class="delete-btn"
+                   onclick="return confirm('هل أنت متأكد من حذف الفئة؟')">حذف</a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>لا توجد فئات</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

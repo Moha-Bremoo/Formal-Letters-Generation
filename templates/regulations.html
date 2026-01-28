@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}إدارة اللوائح{% endblock %}
+
+{% block content %}
+<div class="card shadow">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">إدارة اللوائح الرسمية</h4>
+    </div>
+    
+    <div class="card-body">
+        <form method="POST" enctype="multipart/form-data" class="mb-4">
+            <div class="input-group">
+                <input type="file" class="form-control" name="file" accept=".pdf,.docx" required>
+                <button type="submit" class="btn btn-success">رفع لائحة جديدة</button>
+            </div>
+            <small class="text-muted">الملفات المسموحة: PDF, DOCX</small>
+        </form>
+
+        <div class="list-group">
+            {% for file in rule_files %}
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                    {{ file }}
+                    {% if file in rules_data %}
+                    <span class="badge bg-success ms-2">معالج</span>
+                    {% endif %}
+                </div>
+                <div>
+                    <a href="{{ url_for('delete_regulation', filename=file) }}" 
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('هل أنت متأكد من الحذف؟')">
+                       <i class="bi bi-trash"></i>
+                    </a>
+                </div>
+            </div>
+            {% else %}
+            <div class="alert alert-info mb-0">لا توجد لوائح مرفوعة</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

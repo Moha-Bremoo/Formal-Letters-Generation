@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card card-hover h-100">
+            <div class="card-body">
+                <h5 class="card-title">📜 إدارة اللوائح</h5>
+                <p class="card-text">عرض أو إضافة لوائح جديدة</p>
+                <a href="{{ url_for('manage_regulations') }}" class="btn btn-primary">الانتقال</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-hover h-100">
+            <div class="card-body">
+                <h5 class="card-title">📂 إدارة الفئات</h5>
+                <p class="card-text">أنشئ أو عدل الفئات</p>
+                <a href="{{ url_for('manage_categories') }}" class="btn btn-primary">الانتقال</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-hover h-100">
+            <div class="card-body">
+                <h5 class="card-title">✍️ إنشاء خطاب</h5>
+                <p class="card-text">ابدأ بإنشاء خطاب رسمي</p>
+                <a href="{{ url_for('generate_letter') }}" class="btn btn-primary">الانتقال</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

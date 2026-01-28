@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}ملفات {{ category_name }}{% endblock %}
+
+{% block content %}
+<div class="card shadow">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">ملفات الفئة: {{ category_name }}</h4>
+        <a href="{{ url_for('manage_categories') }}" class="btn btn-light">
+            <i class="bi bi-arrow-right"></i> العودة
+        </a>
+    </div>
+    
+    <div class="card-body">
+        <form method="POST" enctype="multipart/form-data" class="mb-4">
+            <div class="input-group">
+                <input type="file" class="form-control" name="file" accept=".pdf,.docx" required>
+                <button type="submit" class="btn btn-success">رفع الملف</button>
+            </div>
+            <small class="text-muted">الملفات المسموحة: PDF, DOCX</small>
+        </form>
+
+        <div class="list-group">
+            {% for file in files %}
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-3">
+                    <span>{{ file }}</span>
+                    <span class="badge {% if file in category_data %}bg-success{% else %}bg-warning{% endif %}">
+                        {% if file in category_data %}معالج{% else %}قيد الانتظار{% endif %}
+                    </span>
+                </div>
+                <div>
+                    <a href="{{ url_for('delete_category_file', category_name=category_name, filename=file) }}" 
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('هل أنت متأكد من الحذف؟')">
+                       <i class="bi bi-trash"></i>
+                    </a>
+                </div>
+            </div>
+            {% else %}
+            <div class="alert alert-info mb-0">لا توجد ملفات في هذه الفئة</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

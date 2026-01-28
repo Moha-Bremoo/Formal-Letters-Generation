@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}إدارة اللوائح{% endblock %}
+
+{% block content %}
+<div class="regulations">
+    <h1>إدارة اللوائح</h1>
+    
+    <div class="upload-section">
+        <h2>رفع لائحة جديدة</h2>
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" accept=".pdf,.docx" required>
+            <button type="submit" class="btn">رفع الملف</button>
+        </form>
+    </div>
+
+    <div class="existing-files">
+        <h2>اللوائح الحالية</h2>
+        {% if regulations %}
+        <ul>
+            {% for reg in regulations %}
+            <li>
+                {{ reg.filename }}
+                <a href="{{ url_for('delete_regulation', reg_id=reg.id) }}" 
+                   class="delete-btn" 
+                   onclick="return confirm('هل أنت متأكد من الحذف؟')">حذف</a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>لا توجد لوائح مرفوعة</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

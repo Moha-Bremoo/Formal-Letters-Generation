@@ -1,0 +1,17 @@
+flask 
+flask-sqlalchemy 
+flask-login 
+werkzeug 
+stanza 
+python-docx 
+pypdf2 
+google-generativeai 
+python-dotenv
+pdfminer
+pdf2image
+openai
+streamlit
+easyocr
+opencv-python
+pdfminer.six
+python-dotenv
